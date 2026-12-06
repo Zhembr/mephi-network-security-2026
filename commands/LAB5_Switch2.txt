@@ -1,0 +1,38 @@
+enable
+configure terminal
+hostname Switch2
+vlan 10
+ name USERS10
+exit
+vlan 20
+ name USERS20
+exit
+vlan 30
+ name SERVERS30
+exit
+vlan 40
+ name SERVERS40
+exit
+interface range FastEthernet0/1 - 2
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40
+exit
+interface Vlan10
+ ip address 192.168.10.254 255.255.255.0
+ no shutdown
+exit
+interface Vlan20
+ ip address 192.168.20.254 255.255.255.0
+ no shutdown
+exit
+interface Vlan30
+ ip address 172.16.30.254 255.255.255.0
+ no shutdown
+exit
+interface Vlan40
+ ip address 172.16.40.254 255.255.255.0
+ no shutdown
+exit
+ip routing
+end
+copy running-config startup-config

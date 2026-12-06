@@ -1,0 +1,13 @@
+enable
+configure terminal
+hostname Router0
+interface FastEthernet0/0
+ ip address 192.168.0.254 255.255.255.0
+ no shutdown
+exit
+interface FastEthernet0/1
+ ip address 192.168.1.254 255.255.255.0
+ no shutdown
+exit
+end
+copy running-config startup-config

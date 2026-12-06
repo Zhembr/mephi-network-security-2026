@@ -1,0 +1,23 @@
+enable
+configure terminal
+hostname Switch1
+vlan 30
+ name SERVERS30
+exit
+vlan 40
+ name SERVERS40
+exit
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 30
+exit
+interface FastEthernet0/2
+ switchport mode access
+ switchport access vlan 40
+exit
+interface FastEthernet0/3
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40
+exit
+end
+copy running-config startup-config
